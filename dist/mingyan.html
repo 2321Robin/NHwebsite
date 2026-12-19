@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>名言墙 · Mingyan</title>
+    <script type="module" crossorigin src="/assets/mingyan-C_T4B4_7.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/edit-mode-CWra9o48.js">
+    <link rel="stylesheet" crossorigin href="/assets/edit-mode-DyEaAZz5.css">
+    <link rel="stylesheet" crossorigin href="/assets/mingyan-DHFFT1QE.css">
+    <link rel="stylesheet" crossorigin href="/assets/page-D60B9DO0.css">
+  </head>
+  <body class="mingyan-body">
+    <div class="wall">
+      <header class="wall-header">
+        <div class="wall-heading">
+          <h1 data-edit-key="mingyan:title">名言墙</h1>
+          <span>MINGYAN</span>
+        </div>
+        <a class="wall-back" href="/">← 返回首页</a>
+      </header>
+
+      <form class="quote-form" id="quoteForm" autocomplete="off" hidden>
+        <textarea id="quoteInput" rows="2" maxlength="160" placeholder="输入一句想贴上去的话…" required></textarea>
+        <input id="quoteAuthor" type="text" maxlength="24" placeholder="作者（可选）" />
+        <button type="submit">贴上便利贴</button>
+      </form>
+
+      <div class="board" id="board">
+        <p class="board-empty" id="boardEmpty">墙面还空着，写下第一句吧。</p>
+      </div>
+    </div>
+
+  </body>
+</html>

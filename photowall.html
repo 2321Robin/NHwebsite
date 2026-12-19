@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>照片墙 · Photowall</title>
+  </head>
+  <body class="photo-body">
+    <header class="page-header">
+      <div class="page-heading">
+        <h1 data-edit-key="photowall:title">照片墙</h1>
+        <span>PHOTOWALL</span>
+      </div>
+      <a class="page-back" href="/">← 返回首页</a>
+    </header>
+
+    <main class="page-main photo-main">
+      <div class="photo-toolbar">
+        <label class="photo-import-btn" for="photoInput" id="photoImportBtn" hidden>＋ 导入照片</label>
+        <input id="photoInput" type="file" accept="image/*" multiple hidden />
+        <span class="photo-count" id="photoCount"></span>
+      </div>
+
+      <div class="photo-board" id="photoBoard">
+        <p class="photo-empty" id="photoEmpty">还没有照片。</p>
+      </div>
+    </main>
+
+    <script type="module" src="/src/photowall.js"></script>
+  </body>
+</html>

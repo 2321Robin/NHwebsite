@@ -1,0 +1,52 @@
+/* 编辑模式公共样式 */
+[hidden] {
+  display: none !important;
+}
+
+.edit-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent, #6c8cff);
+  background: rgba(11, 13, 18, 0.88);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, color 0.2s;
+}
+
+.edit-badge:hover {
+  background: var(--accent, #6c8cff);
+  color: #0b0d12;
+}
+
+[data-edit-key][contenteditable='true'] {
+  outline: none;
+  cursor: text;
+  border-radius: 8px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+[data-edit-key][contenteditable='true']:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+[data-edit-key][contenteditable='true']:focus {
+  background: rgba(128, 128, 128, 0.16);
+  box-shadow: 0 0 0 1px var(--accent, #6c8cff);
+}
+
+/* 可编辑元素被清空时显示占位提示，保证仍可点击编辑 */
+[data-edit-key][contenteditable='true']:empty::before {
+  content: attr(data-placeholder);
+  color: rgba(154, 163, 182, 0.55);
+  pointer-events: none;
+}

@@ -1,0 +1,541 @@
+:root {
+  --bg: #0b0d12;
+  --bg-alt: #11141b;
+  --border: #242a38;
+  --text: #e8ebf2;
+  --text-dim: #9aa3b6;
+  --accent: #6c8cff;
+  --accent-soft: rgba(108, 140, 255, 0.15);
+}
+
+/* 可动画的自定义属性：控制 Logo 表面斜向渐显进度 */
+@property --reveal {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 145%;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+}
+
+body {
+  height: 100%;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- 整页分屏 ---------- */
+.panel {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+
+/* 科技简约风：每屏铺一层极淡的网格，中心清晰、边缘渐隐 */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 25%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ---------- 首页：Logo + 跟随鼠标的背景光晕 ---------- */
+.hero {
+  --glow-strength: 0.15;
+  padding: 0 20px;
+  background: var(--bg);
+}
+
+.hero-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 150vmax;
+  height: 110vmax;
+  background: radial-gradient(
+    closest-side,
+    rgba(108, 140, 255, var(--glow-strength)),
+    transparent 72%
+  );
+  transform: translate3d(50vw, 0px, 0) translate(-50%, -50%);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-brand {
+  position: relative;
+  z-index: 1;
+}
+
+/* 品牌标识：Logo / 艺术字 / STUDIO 三个独立结构，方便分别做动效 */
+.hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-brand svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* fill 由各 SVG 自身定义：Logo 与艺术字使用可动态变化的光泽渐变，STUDIO 保持纯白 */
+}
+
+/* Logo + 艺术字整体跟随鼠标移动（含 3D 倾斜） */
+.hero-brand {
+  will-change: transform;
+}
+
+.brand-mark {
+  width: clamp(150px, 26vw, 230px);
+}
+
+.brand-wordmark {
+  width: clamp(170px, 29.5vw, 260px);
+  margin-top: clamp(16px, 5.5vw, 48px);
+}
+
+.brand-studio {
+  width: clamp(52px, 8.6vw, 76px);
+  margin-top: clamp(8px, 1.8vw, 15px);
+}
+
+/* 首页入场动效：Logo、艺术字、STUDIO 依次从下往上渐出（每次刷新播放一次） */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 表面从左下方向右上方斜向渐显 */
+@keyframes reveal-diag {
+  from {
+    --reveal: 0%;
+  }
+  to {
+    --reveal: 145%;
+  }
+}
+
+.brand-mark,
+.brand-wordmark,
+.brand-studio {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brand-mark svg,
+.brand-wordmark svg,
+.brand-studio svg {
+  --reveal: 145%;
+  -webkit-mask-image: linear-gradient(
+    45deg,
+    #000 calc(var(--reveal) - 45%),
+    transparent var(--reveal)
+  );
+  mask-image: linear-gradient(45deg, #000 calc(var(--reveal) - 45%), transparent var(--reveal));
+  animation: reveal-diag 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brand-mark {
+  animation-delay: 0.15s;
+}
+
+.brand-mark svg {
+  animation-delay: 0.15s;
+}
+
+.brand-wordmark {
+  animation-delay: 0.5s;
+}
+
+.brand-wordmark svg {
+  animation-delay: 0.5s;
+}
+
+.brand-studio {
+  animation-delay: 0.8s;
+}
+
+.brand-studio svg {
+  animation-delay: 0.8s;
+}
+
+/* 首页底部标语：贴近页面底部居中，入场与斜向渐显和 STUDIO 同步 */
+.brand-tagline {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 4.5vh, 44px);
+  translate: -50% 0;
+  margin-top: 0;
+  color: #ffffff;
+  font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  white-space: nowrap;
+  --reveal: 145%;
+  -webkit-mask-image: linear-gradient(45deg, #000 calc(var(--reveal) - 45%), transparent var(--reveal));
+  mask-image: linear-gradient(45deg, #000 calc(var(--reveal) - 45%), transparent var(--reveal));
+  animation:
+    fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both,
+    reveal-diag 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark,
+  .brand-wordmark,
+  .brand-studio,
+  .brand-mark svg,
+  .brand-wordmark svg,
+  .brand-studio svg,
+  .brand-tagline {
+    animation: none;
+  }
+}
+
+/* ---------- 四个 part 占位 ---------- */
+.part {
+  background: var(--bg);
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: clamp(28px, 6vh, 64px) clamp(24px, 5vw, 72px);
+}
+
+.part:nth-of-type(even) {
+  background: var(--bg-alt);
+}
+
+.part-inner {
+  width: 100%;
+  max-width: 960px;
+  text-align: left;
+}
+
+/* 文本区域 */
+.part-content {
+  margin-top: 0;
+}
+
+.part-index {
+  display: block;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.part-title {
+  margin-top: 18px;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+}
+
+/* 小标题下方的英文翻译 */
+.part-en {
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* 文本高度不设固定限制：由 JS 按可用空间动态计算，仅在碰到下方元素/屏幕底部时出现滚动 */
+.part-desc {
+  margin-top: 12px;
+  color: var(--text-dim);
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  white-space: pre-wrap;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.part-desc::-webkit-scrollbar {
+  width: 5px;
+}
+
+.part-desc::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.part-desc::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 正文中的超链接 */
+.part-desc a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.part-desc a:hover {
+  color: #9db4ff;
+}
+
+/* ---------- part 4 子网页入口链接 ---------- */
+.part-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(48px, 11vw, 160px);
+  margin-top: clamp(40px, 9vh, 96px);
+}
+
+.part-link {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0 12px;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.part-link-title {
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.part-link-en {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--text-dim);
+  transition: color 0.2s;
+}
+
+.part-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.part-link:hover .part-link-en {
+  color: var(--accent);
+}
+
+/* ---------- part 4 底部栏：网站信息 / 备案 / 支持者（纯黑，约占 1/5 高度） ---------- */
+.part-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: #000000;
+  padding: 16px clamp(24px, 5vw, 72px);
+}
+
+.part-bar-text {
+  flex: 1;
+  min-width: 0;
+  max-width: 960px;
+  color: var(--text-dim);
+  font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+  white-space: pre-wrap;
+}
+
+/* 小栏右侧的 Logo */
+.part-bar-logo {
+  flex: none;
+  margin-left: auto;
+  width: clamp(44px, 5vw, 64px);
+}
+
+.part-bar-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: #ffffff;
+}
+
+/* ---------- 模块文本在线编辑（临时开放） ---------- */
+.part-title[contenteditable='true'],
+.part-desc[contenteditable='true'],
+.part-bar-text[contenteditable='true'] {
+  outline: none;
+  cursor: text;
+  border-radius: 8px;
+  padding: 2px 8px;
+  margin-left: -8px;
+  margin-right: -8px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.part-title[contenteditable='true']:hover,
+.part-desc[contenteditable='true']:hover,
+.part-bar-text[contenteditable='true']:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.part-title[contenteditable='true']:focus,
+.part-desc[contenteditable='true']:focus,
+.part-bar-text[contenteditable='true']:focus {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* ---------- 管理员验证弹窗（连续点击 Logo 7 次打开） ---------- */
+.brand-mark {
+  cursor: pointer;
+}
+
+.auth-dialog {
+  width: min(92vw, 360px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #141822;
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.auth-dialog::backdrop {
+  background: rgba(5, 7, 12, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 24px 22px;
+}
+
+.auth-form h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.22);
+}
+
+.auth-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.auth-btn {
+  padding: 9px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0b0d12;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.auth-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(108, 140, 255, 0.35);
+}
+
+.auth-btn.ghost {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.auth-btn.ghost:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* 站内提示弹窗 */
+.notice-dialog {
+  width: min(86vw, 320px);
+  text-align: center;
+}
+
+.notice-text {
+  padding: 28px 24px 6px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+
+.notice-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px 24px;
+}
