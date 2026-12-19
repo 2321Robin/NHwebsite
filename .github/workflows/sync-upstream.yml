@@ -1,0 +1,21 @@
+# 定时把官方仓库 NingHuaStudio/NHwebsite 的 main 同步进本 fork
+# 官方一有更新，本 fork 的 main 会自动跟上（无需手动操作）
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '23 */6 * * *' # 每 6 小时（UTC 0/6/12/23 点 23 分）
+  workflow_dispatch: {} # 也支持在 Actions 页面手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == '2321Robin/NHwebsite'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 同步上游 main 分支
+        run: gh repo sync "$GITHUB_REPOSITORY" -b main
+        env:
+          GH_TOKEN: ${{ github.token }}
